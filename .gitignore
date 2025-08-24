@@ -1,0 +1,73 @@
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# For macOS
+.DS_Store
+
+# JustCode is a .NET coding add-in
+.JustCode
+
+# TeamCity is a build add-in
+_TeamCity*
+
+# DotCover is a Code Coverage Tool
+*.dotCover
+
+# Paket dependency manager
+.paket/paket.exe
+paket-files/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Sublime text
+*.sublime-workspace
+
+
+# Project Specific
+
+# - Windows
+*.sln
+builds/
+bin/
+*.exe
+*.obj
+*.pdb
+*.res
+desktop.ini
+Thumbs.db
+
+# - Linux/MacOS
+odin
+!odin/
+**/*.dSYM
+*.bin
+demo.bin
+libLLVM*.so*
+*.a
+
+# temp files
+* .ll
+*.bc
+*.ll
+
+# RAD debugger project file
+*.raddbg
+*.rdi
+tests/issues/build/*
+misc/featuregen/featuregen
+
+# Clangd stuff
+.cache/
+.clangd
+compile_commands.json
+
+# Test database(s)
+*.db
