@@ -3,13 +3,25 @@ package randstring
 import "core:math/rand"
 import "core:strings"
 
-get_random_weighted_string :: proc(length: int, weight_table: map[rune]f32) -> string {
+/*
+Get a random string.
+
+**Inputs:**
+- length: Length of string to generate.
+- probabilties: Array of characters and probabilities.
+
+**Returns:** Random string generated from characters and probabilities.
+*/
+get_random_string :: proc(
+  length: int,
+  probabilities: [$N]CharacterProbability,
+) -> string where N >
+  0 {
   if length < 1 {
     return ""
   }
 
-  charset: [dynamic]CharacterRange = weights_to_charset(weight_table)
-  defer delete(charset)
+  ranges: [N]CharacterProbability = probabilities_to_range(probabilities)
   builder, err := strings.builder_make()
   defer if err == nil {
     strings.builder_destroy(&builder)
@@ -18,10 +30,10 @@ get_random_weighted_string :: proc(length: int, weight_table: map[rune]f32) -> s
   for i in 0 ..< length {
     random: f32 = rand.float32()
 
-    for j in 0 ..< len(charset) {
-      character_range: CharacterRange = charset[j]
+    for j in 0 ..< N {
+      character_range: CharacterProbability = ranges[j]
 
-      if random <= character_range.range || j == len(charset) - 1 {
+      if random <= character_range.probability || j == N - 1 {
         strings.write_rune(&builder, character_range.character)
 
         break
@@ -29,39 +41,35 @@ get_random_weighted_string :: proc(length: int, weight_table: map[rune]f32) -> s
     }
   }
 
-  return strings.to_string(builder)
+  return strings.clone(strings.to_string(builder))
 }
 
-/* ****************************************************************************************************************** *
- *                                                 Private functions                                                  *
- * ****************************************************************************************************************** */
-
-@(private)
-/* Element of a charset for a weighted random string. */
-CharacterRange :: struct {
-  /* Character. */
-  character: rune,
-  /* Range used for determining the random character. */
-  range:     f32,
-}
+/* ************************************************************************** *
+ *                             Private functions                              *
+ * ************************************************************************** */
 
 /*
 Convert weight tables (map of rune to weight) into a map of weight to rune.
 
 **Inputs:**
-- weight_tables: Array of weight tables to convert.
+- probabilities: Array of probabilities to convert.
 
-**Returns:** Map of weight to rune.
+**Returns:** Array of probabilities as a range from 0 to 1.
 */
 @(private)
-weights_to_charset :: proc(weight_table: map[rune]f32) -> [dynamic]CharacterRange {
-  charset: [dynamic]CharacterRange = make([dynamic]CharacterRange, 0, len(weight_table))
+probabilities_to_range :: proc(
+  probabilities: [$N]CharacterProbability,
+) -> [N]CharacterProbability where N >
+  0 {
+  index: i32 = 0
+  ranges: [N]CharacterProbability
   range: f32 = 0.0
 
-  for character, weight in weight_table {
-    range += weight
-    append(&charset, CharacterRange{character, range})
+  for probability in probabilities {
+    range += probability.probability
+    ranges[index] = CharacterProbability{probability.character, range}
+    index += 1
   }
 
-  return charset
+  return ranges
 }
