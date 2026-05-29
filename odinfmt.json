@@ -1,9 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/DanielGavin/ols/master/misc/odinfmt.schema.json",
-  "character_width": 80,
+  "align_struct_fields": true,
+  "align_struct_values": true,
+  "brace_style": "_1TBS",
+  "character_width": 120,
+  "convert_do": true,
+  "indent_cases": false,
+  "inline_single_stmt_case": false,
   "newline_limit": 1,
+  "newline_style": "LF",
   "sort_imports": true,
-  "spaces": 2,
+  "spaces": 4,
+  "spaces_around_colons": false,
+  "space_single_line_blocks": true,
   "tabs": false,
-  "tabs_width": 2
+  "tabs_width": 4
 }

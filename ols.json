@@ -1,12 +1,25 @@
 {
   "$schema": "https://raw.githubusercontent.com/DanielGavin/ols/master/misc/ols.schema.json",
   "collections": [
-    { "name": "Randstring", "path": "/Users/ryan/Programs/Randstring" }
+    {
+      "name": "randstring",
+      "path": "/Users/ryan/Programs/Randstring/src/randstring"
+    }
   ],
+  "enable_auto_import": true,
+  "enable_checker_only_saved": true,
+  "enable_completion_matching": true,
+  "enable_comp_lit_signature_help": true,
+  "enable_document_highlights": true,
+  "enable_document_links": true,
   "enable_document_symbols": true,
   "enable_format": true,
-  "enable_inlay_hints": true,
+  "enable_inlay_hints_default_params": true,
+  "enable_inlay_hints_implicit_return": true,
+  "enable_inlay_hints_params": true,
   "enable_hover": true,
+  "enable_procedure_snippet": true,
+  "enable_references": true,
   "enable_semantic_tokens": true,
   "enable_snippets": true
 }
